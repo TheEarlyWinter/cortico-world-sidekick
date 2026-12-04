@@ -1,0 +1,74 @@
+{
+  "name": "cortico-world-sidekick",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "代码/游戏低频看屏陪玩 World：前台窗口感知、Windows 原生离线 OCR、报错与卡壳主动关心。",
+  "license": "MIT",
+  "author": "催花清雨",
+  "keywords": [
+    "cortico-world",
+    "cortico",
+    "coopanion",
+    "ocr",
+    "companion",
+    "desktop"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "cortico": {
+    "kind": "world",
+    "api": 6,
+    "displayName": "看屏陪玩",
+    "icon": "assets/icon.svg",
+    "locales": {
+      "zh": {
+        "displayName": "看屏陪玩",
+        "description": "代码/游戏低频看屏陪玩 World：前台窗口感知、Windows 原生离线 OCR、报错与卡壳主动关心。"
+      },
+      "en": {
+        "displayName": "Screen Sidekick",
+        "description": "Low-frequency screen-aware companion World: foreground window sensing, native offline OCR, proactive nudges on errors and stuck tasks."
+      }
+    },
+    "tags": [
+      "companion",
+      "desktop",
+      "ocr"
+    ],
+    "webUiClient": "dist/webui.js",
+    "webUiStyle": "dist/webui.css",
+    "describe": "describe.json"
+  },
+  "files": [
+    "assets",
+    "dist",
+    "src",
+    "ENV_PROMPT.md",
+    "describe.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-webui.mjs",
+    "describe": "node scripts/generate-describe.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "check:publish": "pnpm run build && pnpm run describe && pnpm run typecheck && pnpm test",
+    "prepack": "pnpm run build && pnpm run describe"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.18.2",
+    "cortico": "^0.2.21",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

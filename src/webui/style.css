@@ -1,0 +1,19 @@
+.sk-ocr {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.24));
+  border-radius: 10px;
+  background: var(--card-bg, rgba(128, 128, 128, 0.06));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sk-ocr:empty::before {
+  content: '（空）';
+  opacity: 0.5;
+}
